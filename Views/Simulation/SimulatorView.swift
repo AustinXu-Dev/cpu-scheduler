@@ -13,7 +13,8 @@ struct SimulatorView: View {
     @State private var selectedAlgorithm: SchedulingAlgorithm = .fcfs
     @State private var timeQuantum: Int = 2
     @State private var showAddProcessSheet = false
-    
+    @State private var showSimulation = false
+
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
@@ -27,7 +28,7 @@ struct SimulatorView: View {
                     },
                     onShowTutorial: { showTutorial = true }
                 )
-                
+
                 ScrollView {
                     VStack(spacing: 24) {
                         // Algorithm Info
@@ -39,26 +40,7 @@ struct SimulatorView: View {
                                 }
                                 .transition(.move(edge: .top).combined(with: .opacity))
                         }
-                        
-                        // CPU Visualization
-                        CPUVisualizationView(
-                            currentProcess: scheduler.currentProcess,
-                            currentTime: scheduler.currentTime
-                        )
-                        
-                        // Ready Queue
-                        ReadyQueueView(
-                            processes: scheduler.readyQueue
-                        )
-                        
-                        // Timeline
-                        if !scheduler.timeline.isEmpty {
-                            TimelineView(
-                                events: scheduler.timeline,
-                                currentTime: scheduler.currentTime
-                            )
-                        }
-                        
+
                         // Process List
                         ProcessListView(
                             processes: scheduler.processes,
@@ -67,32 +49,46 @@ struct SimulatorView: View {
                             onAddBulk: { count in scheduler.addMultipleRandomProcesses(count: count) },
                             onRemove: { processId in scheduler.removeProcess(id: processId) }
                         )
-                        
-                        // Metrics
-                        if scheduler.metrics.averageWaitingTime > 0 {
-                            MetricsView(metrics: scheduler.metrics)
-                        }
                     }
                     .padding()
                     .animation(.easeInOut, value: selectedAlgorithm)
                 }
-                
-                // Control Panel
-                ControlPanelView(
-                    isRunning: scheduler.isRunning,
-                    isPaused: scheduler.isPaused,
-                    hasProcesses: !scheduler.processes.isEmpty,
-                    onStart: { scheduler.start() },
-                    onPause: { scheduler.pause() },
-                    onResume: { scheduler.resume() },
-                    onReset: { scheduler.reset() },
-                    onStep: { scheduler.step() }
-                )
+
+                // Start Button
+                VStack(spacing: 12) {
+                    Button(action: {
+                        scheduler.start()
+                        showSimulation = true
+                    }) {
+                        HStack(spacing: 10) {
+                            Image(systemName: "play.fill")
+                                .font(.title3)
+                            Text("Start Simulation")
+                                .font(.headline)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(scheduler.processes.isEmpty ? Color.gray.opacity(0.3) : Color.green)
+                        .foregroundColor(scheduler.processes.isEmpty ? .gray : .white)
+                        .cornerRadius(14)
+                    }
+                    .disabled(scheduler.processes.isEmpty)
+                }
+                .padding()
+                .background(Color(.systemBackground))
+                .shadow(color: .black.opacity(0.1), radius: 10, y: -2)
             }
             .sheet(isPresented: $showAddProcessSheet) {
                 AddProcessSheet(scheduler: scheduler, isPresented: $showAddProcessSheet)
             }
-            
+            .fullScreenCover(isPresented: $showSimulation) {
+                SimulationExecutionView(
+                    scheduler: scheduler,
+                    isPresented: $showSimulation,
+                    algorithm: selectedAlgorithm
+                )
+            }
+
             if showTutorial {
                 TutorialView(
                     isPresented: $showTutorial,

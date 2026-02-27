@@ -24,6 +24,7 @@ struct ReadyQueueView: View {
             }
             
             if processes.isEmpty {
+                Spacer(minLength: 0)
                 HStack {
                     Spacer()
                     VStack(spacing: 8) {
@@ -34,10 +35,11 @@ struct ReadyQueueView: View {
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
-                    .padding(.vertical, 30)
                     Spacer()
                 }
+                Spacer(minLength: 0)
             } else {
+                Spacer(minLength: 0)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         ForEach(Array(processes.enumerated()), id: \.element.id) { index, process in
@@ -53,6 +55,7 @@ struct ReadyQueueView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                Spacer(minLength: 0)
             }
         }
         .padding()

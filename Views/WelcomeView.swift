@@ -13,7 +13,7 @@ struct WelcomeView: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [Color.blue.opacity(0.3), Color.purple.opacity(0.3)],
+                colors: [Color.blue.opacity(0.3), Color.white.opacity(0.3)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -23,18 +23,12 @@ struct WelcomeView: View {
                 Spacer()
                 
                 // Icon
-                Image(systemName: "cpu.fill")
-                    .font(.system(size: 100))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [.blue, .purple],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                Image("logo")
+                    .resizable()
+                    .frame(width: 200, height: 200)
                 
                 VStack(spacing: 12) {
-                    Text("CPU Process Simulator")
+                    Text("Schedulify - CPU Process Simulator")
                         .font(.system(size: 36, weight: .bold))
                     
                     Text("Learn How Operating Systems Manage Processes")
@@ -61,11 +55,7 @@ struct WelcomeView: View {
                         .frame(maxWidth: 300)
                         .padding()
                         .background(
-                            LinearGradient(
-                                colors: [.blue, .purple],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
+                            Color.blue.opacity(0.6)
                         )
                         .cornerRadius(15)
                         .shadow(color: .blue.opacity(0.3), radius: 10, y: 5)

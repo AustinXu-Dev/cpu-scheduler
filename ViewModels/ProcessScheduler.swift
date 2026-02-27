@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 class ProcessScheduler: ObservableObject {
     @Published var processes: [Process] = []
     @Published var currentProcess: Process?
@@ -62,8 +63,10 @@ class ProcessScheduler: ObservableObject {
     private func runSimulation() {
         simulationTimer?.invalidate()
         simulationTimer = Timer.scheduledTimer(withTimeInterval: 0.8, repeats: true) { [weak self] _ in
-            guard let self = self, !self.isPaused else { return }
-            self.executeOneStep()
+            Task { @MainActor in
+                guard let self = self, !self.isPaused else { return }
+                self.executeOneStep()
+            }
         }
     }
     

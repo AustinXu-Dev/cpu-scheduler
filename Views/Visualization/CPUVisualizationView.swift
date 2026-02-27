@@ -33,7 +33,7 @@ struct CPUVisualizationView: View {
                             endPoint: .bottomTrailing
                         )
                     )
-                    .frame(height: 150)
+                    .frame(minHeight: 150)
                 
                 if let process = currentProcess {
                     ProcessCardView(process: process, showDetails: true)

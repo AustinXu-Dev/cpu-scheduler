@@ -15,7 +15,7 @@ struct HeaderView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("CPU Scheduler")
+                Text("Schedulify")
                     .font(.title2.bold())
                 
                 Menu {

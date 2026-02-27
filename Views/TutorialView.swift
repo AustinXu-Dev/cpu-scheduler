@@ -8,7 +8,7 @@ struct TutorialView: View {
     let pages: [TutorialPage] = [
         TutorialPage(
             icon: "cpu.fill",
-            title: "Welcome to CPU Scheduler!",
+            title: "Welcome to Schedulify!",
             description: "Learn how operating systems manage processes and allocate CPU time through interactive visualization.",
             color: .blue
         ),
